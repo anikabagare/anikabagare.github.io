@@ -76,7 +76,7 @@ nav a[aria-current]{background:var(--tab);color:var(--tabink);text-decoration:no
 .pool .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:32px;align-items:start}
 .pool h1{font-size:clamp(108px,19.5vw,290px);line-height:.83;padding-top:clamp(32px,5vw,72px);text-shadow:0 2px 30px #0f7488b3}
 .pool img{width:100%;margin-top:clamp(28px,4vw,56px);margin-bottom:-110px;border:12px solid #fff;border-bottom-width:12px;aspect-ratio:3/4.35;object-fit:cover;object-position:60% 100%;position:relative;box-shadow:0 18px 50px #1b7ea240}
-.pool{position:relative;overflow:clip;overflow-clip-margin:140px}.pool .in{position:relative;z-index:1;pointer-events:none}
+.pool{position:relative}.rips{position:absolute;inset:0;overflow:hidden;pointer-events:none}.pool .in{position:relative;z-index:1;pointer-events:none}
 .rip{position:absolute;width:24px;height:24px;margin:-12px;border:3px solid #fff;border-radius:50%;pointer-events:none;animation:rip 1.5s ease-out forwards}.rip+.rip{border-width:2px}
 @keyframes rip{from{transform:scale(.3);opacity:.85}to{transform:scale(9);opacity:0}}
 .hello{padding:44px 0 104px}
@@ -110,7 +110,7 @@ nav a[aria-current]{background:var(--tab);color:var(--tabink);text-decoration:no
 @media(max-width:600px){.d5 canvas{height:300px}}
 </style>
 <section id="p-home" data-w="home">
-  <div class="pool"><div class="in"><h1>Anika<br>Bagare</h1><img src="img/anika-beach.jpg" width="1167" height="1556" alt="Anika on a white sand beach, holding a camera up to her eye"></div></div>
+  <div class="pool"><div class="rips" aria-hidden="true"></div><div class="in"><h1>Anika<br>Bagare</h1><img src="img/anika-beach.jpg" width="1167" height="1556" alt="Anika on a white sand beach, holding a camera up to her eye"></div></div>
   <div class="hello in"><div class="txt"><h2>Come on in.<br>The work's great.</h2></div></div>
   <div class="doors">
     <a class="d1" data-w="campus-living" href="#campus-living"><b>SMU RLSH</b><u class="now">Current job</u><strong>Student Marketing Coordinator</strong><span>Bright, loud and easy to join</span><em>Reels, carousels, covers and yard signs</em><img src="img/rlsh-summer.jpg" alt=""></a>
@@ -431,7 +431,7 @@ d.addEventListener('click',e=>{if(e.target.tagName!=='IMG')d.close()});
 
 // Home: ripples follow the mouse across the pool
 const pool=$('.pool');let last=0;
-const ripple=(e,n)=>{if(calm)return;const b=pool.getBoundingClientRect();for(let i=0;i<n;i++){const s=document.createElement('i');s.className='rip';s.style.left=e.clientX-b.left+'px';s.style.top=e.clientY-b.top+'px';s.style.animationDelay=i*.18+'s';s.addEventListener('animationend',()=>s.remove());pool.prepend(s)}};
+const ripple=(e,n)=>{if(calm)return;const b=pool.getBoundingClientRect();for(let i=0;i<n;i++){const s=document.createElement('i');s.className='rip';s.style.left=e.clientX-b.left+'px';s.style.top=e.clientY-b.top+'px';s.style.animationDelay=i*.18+'s';s.addEventListener('animationend',()=>s.remove());$('.rips').prepend(s)}};
 pool.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&e.timeStamp-last>170){last=e.timeStamp;ripple(e,1)}});
 pool.addEventListener('click',e=>ripple(e,3));
 
