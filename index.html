@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en" data-page="home">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anika Bagare</title>
+<meta name="description" content="Anika Bagare's advertising and social media portfolio.">
+<style>
+@font-face{font-family:Bebas;src:url(fonts/bebas-neue.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:Brush;src:url(fonts/caveat-brush.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Besley;src:url(fonts/besley.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Michroma;src:url(fonts/michroma.woff2) format("woff2");font-display:swap}
+/* Each page is a "world": same bones, different colors and accent voice.
+   --bg page, --ink text, --key main color, --pop accent, --bar nav background, --tab active tab */
+:root,[data-w=home],[data-w=about]{--bg:#fff;--ink:#0b3c5d;--key:#8dd5e1;--pop:#2b93b8;--bar:#fff;--on:#0b3c5d;--tab:#8dd5e1;--tabink:#0b3c5d;--voice:Figtree,sans-serif}
+[data-page=campus-living],[data-w=campus-living]{--bg:#fff;--ink:#14181a;--key:#4fc3c1;--pop:#f7c51e;--bar:#4fc3c1;--on:#14181a;--tab:#f7c51e;--tabink:#14181a;--voice:Brush,cursive}
+[data-page=sales-club],[data-w=sales-club]{--bg:#fff;--ink:#0a1c3a;--key:#0a1c3a;--pop:#c8102e;--bar:#0a1c3a;--on:#fff;--tab:#c8102e;--tabink:#fff;--voice:Figtree,sans-serif}
+[data-page=ad-club],[data-w=ad-club]{--bg:#1d5a49;--ink:#fdf3e3;--key:#1d5a49;--pop:#f2a54a;--bar:#1d5a49;--on:#fdf3e3;--tab:#f2a54a;--tabink:#16241f;--voice:Bebas,sans-serif}
+[data-page=big-event],[data-w=big-event]{--bg:#f3f2ee;--ink:#12351d;--key:#b9dcf2;--pop:#2a7d40;--bar:#b9dcf2;--on:#12351d;--tab:#2a7d40;--tabink:#fff;--voice:Besley,serif}
+[data-page=porsche],[data-w=porsche]{--bg:#000;--ink:#e9ebec;--key:#000;--pop:#d5001c;--bar:#000;--on:#e9ebec;--tab:#d5001c;--tabink:#fff;--voice:Michroma,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light;background:var(--bg)}
+body{margin:0;color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}h1,h2,h3,p,figure,dl,dd{margin:0}
+h1,h2{font-family:Bebas,Impact,sans-serif;font-weight:400;line-height:.9;text-wrap:balance}
+h1{font-size:clamp(72px,12vw,176px)}h2{font-size:clamp(40px,5vw,68px);line-height:.96}
+h3{font:700 18px/1.35 var(--voice)}
+a{color:inherit}:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+.in{width:min(1240px,100% - 40px);margin-inline:auto}
+main>section{display:none;background:var(--bg);color:var(--ink)}
+main>section.on{display:block}
+.lede{font-size:clamp(18px,1.5vw,21px);line-height:1.55;max-width:34em}
+.row{display:grid;gap:22px;align-items:start}
+.zoom{all:unset;display:block;cursor:zoom-in;width:100%}.zoom:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+.zoom img{width:100%}
+/* hover notes on the work, metric stickers, "what I did" lists */
+.zoom{position:relative;overflow:hidden;box-sizing:border-box}
+.note-on{position:absolute;inset:auto 0 0 0;padding:18px 18px 20px;background:var(--pop);color:var(--tabink);font:600 16px/1.4 Figtree,sans-serif;transform:translateY(102%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.zoom:focus-visible .note-on{transform:none}@media(hover:hover){.zoom:hover .note-on{transform:none}}
+figure{position:relative}
+.stk{position:absolute;z-index:2;pointer-events:none;background:var(--pop);color:var(--tabink);padding:9px 14px;font:700 16px/1.2 Figtree,sans-serif;max-width:11.5em;transform:rotate(-4deg);transition:transform .3s}.stk b{font:400 34px/.95 Bebas,sans-serif;display:block}
+figure:hover .stk{transform:rotate(3deg) scale(1.06)}
+.role{font-weight:700;font-size:19px;line-height:1.4;margin-top:20px}.role span{font-weight:500;opacity:.85;display:block;font-size:17px}
+.now{display:inline-block;width:max-content;text-decoration:none;font:700 15px/1.2 Figtree,sans-serif;background:#f7c51e;color:#14181a;border:2px solid #14181a;padding:4px 10px;vertical-align:2px}.role .now{margin-left:6px}.doors .now{position:absolute;top:30px;right:20px}@media(min-width:1181px) and (max-width:1750px){.doors .now{position:relative;inset:auto;order:9;margin-top:10px}}@media(max-width:480px){.role .now{margin:4px 0 4px}}
+.did{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:18px 0 0;padding:0}.did li{border:2px solid currentColor;padding:6px 14px;font-weight:600}
+.phone .zoom{border:10px solid #0c0d0f!important;border-radius:36px}.phone .zoom::after{content:"";position:absolute;top:7px;left:50%;width:26%;height:16px;border-radius:9px;background:#0c0d0f;transform:translateX(-50%)}
+@media(max-width:700px){.row{grid-template-columns:1fr 1fr!important}.stk{font-size:14px;padding:7px 10px}.stk b{font-size:26px}.phone .zoom{border-width:7px!important;border-radius:26px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--bar);color:var(--on)}
+header .in{display:flex;align-items:center;gap:8px 28px;padding-block:10px;flex-wrap:wrap}
+.me{font:30px/1 Bebas,Impact,sans-serif;text-decoration:none;margin-right:auto;padding-top:4px}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-inline:-6px;padding:4px 6px}
+nav a{flex:none;display:grid;place-items:center;min-height:44px;padding:0 15px;font-weight:600;font-size:16px;text-decoration:none;border-radius:4px}
+nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+nav a[aria-current]{background:var(--tab);color:var(--tabink);text-decoration:none}
+[data-page=campus-living] header{border-bottom:3px solid #14181a}
+[data-page=porsche] header{border-bottom:1px solid #2b2d2f}
+@media(max-width:1040px){header .in{padding-bottom:6px}nav{width:calc(100% + 12px)}nav a{padding:0 12px}}
+</style>
+<header><div class="in">
+  <a class="me" href="#home">Anika Bagare</a>
+  <nav aria-label="Pages">
+    <a href="#home">Home</a><a href="#campus-living">SMU RLSH</a><a href="#sales-club">Sales Club</a><a href="#ad-club">Ad Club</a><a href="#big-event">The Big Event</a><a href="#porsche">Porsche</a><a href="#about">About</a><a href="#resume">Resume</a>
+  </nav>
+</div></header>
+<main>
+
+<!-- ============ HOME ============ -->
+<style>
+.pool{background:linear-gradient(90deg,#2a9fb066,#2a9fb000 70%),#5cc3cf url(img/pool.jpg) 20% 30%/cover;color:#fff}
+.pool .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:32px;align-items:start}
+.pool h1{font-size:clamp(108px,19.5vw,290px);line-height:.83;padding-top:clamp(32px,5vw,72px);text-shadow:0 2px 30px #0f7488b3}
+.pool img{width:100%;margin-top:clamp(28px,4vw,56px);margin-bottom:-110px;border:12px solid #fff;border-bottom-width:12px;aspect-ratio:3/4.35;object-fit:cover;object-position:60% 100%;position:relative;box-shadow:0 18px 50px #1b7ea240}
+.pool{position:relative;overflow:clip;overflow-clip-margin:140px}.pool .in{position:relative;z-index:1;pointer-events:none}
+.rip{position:absolute;width:24px;height:24px;margin:-12px;border:3px solid #fff;border-radius:50%;pointer-events:none;animation:rip 1.5s ease-out forwards}.rip+.rip{border-width:2px}
+@keyframes rip{from{transform:scale(.3);opacity:.85}to{transform:scale(9);opacity:0}}
+.hello{padding:44px 0 104px}
+.hello .txt{max-width:calc(100% - 420px)}
+.hello h2{font-size:clamp(50px,6vw,88px);line-height:.94}.hello p{font-size:clamp(18px,1.6vw,22px);margin-top:16px}
+.doors{display:flex;height:610px}
+.doors a{flex:1;position:relative;overflow:hidden;text-decoration:none;color:var(--ink);background:var(--key);transition:flex .45s cubic-bezier(.2,.7,.2,1);padding:28px 26px;display:flex;flex-direction:column}
+.doors b{font:400 clamp(38px,4vw,60px)/.92 Bebas,Impact,sans-serif;position:relative}
+.doors span{position:relative;margin-top:8px;font-weight:500;max-width:15em}
+.doors em{position:relative;font-style:normal;font-size:16px;line-height:1.4;max-width:19em;margin-top:4px;opacity:.88}.doors strong{position:relative;z-index:1;font-weight:800;font-size:18px;line-height:1.3;margin-top:10px}.doors span{font-weight:700!important}.doors strong+span{font-weight:500!important;margin-top:4px}
+.doors img{position:absolute;max-width:none;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){.doors a:hover,.doors a:focus-visible{flex:1.45}}
+.d1{background:var(--key) radial-gradient(#14181a33 1.3px,transparent 1.6px) 0 0/9px 9px!important}
+.d1 img{width:270px;left:50%;bottom:-18px;transform:translateX(-50%) rotate(-5deg);border:3px solid #14181a}.d1:hover img{transform:translateX(-50%) rotate(2deg)}
+.d2{color:#fff!important}.d2 img{left:0;right:0;bottom:0;width:100%;height:340px;object-fit:cover;object-position:22% 50%;border-top:8px solid #c8102e}
+.d3 i{position:absolute;left:50%;bottom:-10px;width:290px;height:345px;transform:translateX(-50%) rotate(4deg);background:#0e0b14;padding:0 38px;display:grid;gap:12px;align-content:center;overflow:hidden}
+.d3 i::before,.d3 i::after{content:"";position:absolute;top:0;bottom:0;width:16px;left:11px;background:repeating-linear-gradient(#1d5a49 0 16px,transparent 16px 34px)}.d3 i::after{left:auto;right:11px}
+.d3 img{position:static;width:100%;height:178px;object-fit:cover}
+.d4 img{right:0;bottom:0;width:100%;height:390px;object-fit:cover;-webkit-mask:linear-gradient(transparent,#000 35%);mask:linear-gradient(transparent,#000 35%);filter:saturate(1.05) brightness(.95)}
+.d4::after{content:"";position:absolute;left:0;right:0;bottom:44px;height:3px;background:#ff1a35;box-shadow:0 0 16px 3px #d5001c;transition:bottom .9s cubic-bezier(.45,.05,.25,1)}
+.d4 img{transition:filter .9s,transform .45s!important}.d4:focus-visible::after{bottom:calc(100% - 3px)}@media(hover:hover){.d4:hover::after{bottom:calc(100% - 3px)}.d4:hover img{filter:saturate(1.15) brightness(1.25)}}
+.hi{padding:96px 0;background:linear-gradient(#e2f5f8 50%,#8dd5e1);position:relative;z-index:2;margin-top:-2px;clip-path:inset(-500px 0 0)}.hi .btn{background:#0b3c5d;color:#fff}.hi .btn:hover{background:#0f4a68}.hi .lede{font-weight:500}.hi h2{color:#0b3c5d;font-size:clamp(56px,7.5vw,108px)}.hi .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,6vw,90px);align-items:center}
+.pola{background:#fff;padding:14px 14px 60px;box-shadow:0 12px 40px #1b7ea233;transform:rotate(-4deg);max-width:400px;margin-inline:auto}
+.pola img{aspect-ratio:1/1.04;object-fit:cover;object-position:50% 70%;width:100%}
+.btn{display:inline-grid;place-items:center;min-height:48px;padding:0 24px;margin-top:26px;background:var(--key);color:#0b3c5d;font-weight:700;text-decoration:none;border-radius:4px}.btn:hover{background:#6cc6d7}
+@media(max-width:900px){.pool .in{grid-template-columns:minmax(0,1fr) minmax(0,250px);gap:16px}.pool h1{font-size:clamp(84px,20vw,170px)}.hello .txt{max-width:calc(100% - 270px)}.doors{height:auto;display:grid;grid-template-columns:1fr 1fr}.doors a{height:515px}.d1 img{width:225px}.d2 img{height:290px}.d3 i{height:280px;align-content:start;padding-top:16px}.d4 img{height:300px}}
+@media(max-width:600px){.pool .in{grid-template-columns:1fr}.pool h1{font-size:min(36vw,170px)}.pool img{width:72%;margin:0 0 -60px auto;border-width:8px}.hello{padding:92px 0 56px}.hello .txt{max-width:none}.doors{grid-template-columns:1fr}.doors a{height:505px}.d1 img{width:245px}.d3 i{height:300px}.d4 img{height:330px}.hi{padding:64px 0}.hi .in{grid-template-columns:1fr}.pola{max-width:290px}}
+.d5 canvas{position:absolute;left:0;bottom:0;width:100%;height:350px}.doors b,.doors span,.doors em{z-index:1}
+@media(min-width:901px) and (max-width:1180px){.doors{height:auto;display:grid;grid-template-columns:repeat(6,1fr)}.doors a{height:545px;grid-column:span 2}.doors a:nth-child(n+4){grid-column:span 3}}
+@media(min-width:601px) and (max-width:900px){.doors a:last-child{grid-column:1/-1}.d5 canvas{height:290px}}
+@media(max-width:600px){.d5 canvas{height:300px}}
+</style>
+<section id="p-home" data-w="home">
+  <div class="pool"><div class="in"><h1>Anika<br>Bagare</h1><img src="img/anika-beach.jpg" width="1167" height="1556" alt="Anika on a white sand beach, holding a camera up to her eye"></div></div>
+  <div class="hello in"><div class="txt"><h2>Come on in.<br>The work's great.</h2></div></div>
+  <div class="doors">
+    <a class="d1" data-w="campus-living" href="#campus-living"><b>SMU RLSH</b><u class="now">Current job</u><strong>Student Marketing Coordinator</strong><span>Bright, loud and easy to join</span><em>Reels, carousels, covers and yard signs</em><img src="img/rlsh-summer.jpg" alt=""></a>
+    <a class="d2" data-w="sales-club" href="#sales-club"><b>Sales Club</b><strong>VP of Marketing</strong><span>Polished and professional</span><em>Speaker Reels, grid posts and LinkedIn</em><img src="img/sales-talk.jpg" alt=""></a>
+    <a class="d3" data-w="ad-club" href="#ad-club"><b>Ad Club</b><strong>VP of Communications</strong><span>Warm and behind the scenes</span><em>Event photos, promo graphics and agency tours</em><i><img src="img/ad-event.jpg" alt=""><img src="img/ad-tour.jpg" alt=""></i></a>
+    <a class="d5" data-w="big-event" href="#big-event"><b>The Big Event</b><strong>Mar-Comm Committee</strong><span>Friendly and down to earth</span><em>Merch, design and marketing strategy</em><canvas class="world" data-mini aria-hidden="true"></canvas></a>
+    <a class="d4" data-w="porsche" href="#porsche"><b>Porsche</b><span>Sleek, dark and precise</span><em>Research, a VR mailer and a 12‑city pop‑up</em><img src="img/porsche-crest.jpg" alt=""></a>
+  </div>
+<style>
+.bag{position:relative;overflow-x:clip;background:#f1e3cd url(img/sand.jpg) 50% 50%/cover;padding:clamp(64px,7vw,100px) 0 calc(var(--sw)*.15)}.bag>.in{position:relative;z-index:1}
+#p-home{--sw:max(100vw,1050px)}
+.bag h2{text-align:center;color:#0b3c5d;font-size:clamp(52px,7.5vw,108px);margin-bottom:44px;position:relative;z-index:1}
+.hi::before{content:"";position:absolute;left:0;right:0;top:calc(var(--sw)*-.158);height:calc(var(--sw)*.6875);background:url(img/shore.webp) 50% 0/var(--sw) auto no-repeat;pointer-events:none}.hi>.in{position:relative}
+/* items are placed by hand around the bag: --x and --y from the top left of the stage, --s is size, all in % */
+.stage{position:relative;aspect-ratio:1240/735}.side{display:contents}
+.it{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;left:var(--x);top:var(--y);width:var(--s);aspect-ratio:1;display:block;--b:93%;--w:74%;--r:-5deg}
+.it img{display:block;width:100%;aspect-ratio:1;padding:7%;box-sizing:border-box;object-fit:contain;transform:rotate(var(--r));filter:drop-shadow(5px 6px 4px #7a5a2c73);transition:transform .4s cubic-bezier(.3,1.5,.5,1),filter .3s}
+.it.cam img,.it.sun img,.it.hat img{padding:2%}
+.it::after{content:"";position:absolute;left:50%;top:var(--b);width:var(--w);aspect-ratio:560/170;background:url(img/drift.png) 50%/100% 100%;transform:translate(-50%,-52%);pointer-events:none}
+.it:nth-child(even)::after{transform:translate(-50%,-52%) scaleX(-1)}
+.it:hover img,.it.on img{transform:translateY(-20px) rotate(calc(var(--r)*-1)) scale(1.09);filter:drop-shadow(10px 20px 10px #7a5a2c66)}.it:focus-visible{outline:3px solid #0b3c5d;border-radius:12px}
+.cam{--b:85%;--w:112%;--r:-6deg}.mic{--w:78%;--r:5deg}.sun{--b:63%;--w:112%;--r:7deg}.hat{--b:95%;--w:96%;--r:-9deg}.pho{--w:70%;--r:-9deg}.pas{--w:88%;--r:4deg}.spf{--w:66%;--r:9deg}.not{--w:98%;--r:-4deg}
+.cam{--x:3%;--y:5%;--s:19.5%}.mic{--x:25.5%;--y:-3%;--s:14.5%}.hat{--x:.5%;--y:58%;--s:20.5%}.spf{--x:21.5%;--y:47%;--s:14%;--r:-13deg}
+.pho{--x:60.5%;--y:-1%;--s:15%;--r:11deg}.pas{--x:82%;--y:10%;--s:16.5%}.sun{--x:69.5%;--y:36%;--s:17%}.not{--x:79.5%;--y:60%;--s:18%}
+.tote{position:absolute;left:33.5%;width:33%;bottom:3%}.tote>img{display:block;width:100%;filter:drop-shadow(9px 10px 8px #7a5a2c80)}.tote::after{content:"";position:absolute;left:50%;top:101%;width:122%;aspect-ratio:560/150;background:url(img/drift.png) 50%/100% 100%;transform:translate(-50%,-50%);pointer-events:none}
+.lab{position:absolute;left:14%;right:14%;bottom:10%;min-height:33%;padding-block:20px!important;background:#0f4a68;outline:2px dashed #f3ecd9;outline-offset:-8px;box-shadow:0 4px 10px #2f4a6b59;color:#fff;padding:14px 16px;display:grid;align-content:center;text-align:center;gap:8px}
+.lab b{font:400 clamp(26px,2.7vw,36px)/.95 Bebas,sans-serif;color:#f3ecd9;text-wrap:balance}.lab p{font-size:16px;line-height:1.4;text-wrap:pretty}.lab.go{animation:lab .35s cubic-bezier(.3,1.5,.5,1)}@keyframes lab{from{transform:scale(.93) rotate(-1.5deg)}}
+@media(max-width:1040px){.stage{aspect-ratio:1/.96}.tote{left:26.5%;width:47%;bottom:2%}
+.cam{--x:0%;--y:2%;--s:25%}.mic{--x:22%;--y:19%;--s:18%}.spf{--x:3%;--y:39%;--s:18%}.hat{--x:-1%;--y:66%;--s:26%}
+.pho{--x:57%;--y:1%;--s:19%}.pas{--x:79%;--y:12%;--s:21%}.sun{--x:74%;--y:40%;--s:23%}.not{--x:75%;--y:67%;--s:24%}.lab{left:8%;right:8%;bottom:8%;min-height:37%}}
+@media(max-width:600px){.stage{aspect-ratio:1/2.24}.tote{left:3%;width:94%;bottom:1%}
+.cam{--x:-1%;--y:1%;--s:33%}.sun{--x:35%;--y:4%;--s:31%}.hat{--x:67%;--y:-1%;--s:34%}.mic{--x:9%;--y:17%;--s:27%}.spf{--x:39%;--y:16%;--s:24%}.pho{--x:68%;--y:17%;--s:27%}.not{--x:-1%;--y:34%;--s:31%}.pas{--x:69%;--y:35%;--s:29%}
+.it:hover img,.it.on img{transform:translateY(-10px) rotate(calc(var(--r)*-1)) scale(1.1)}}
+</style>
+  <div class="bag"><div class="in"><h2>What's in my beach bag</h2>
+    <div class="stage"><div class="side"><button class="it cam" data-t="Always worth a shot" data-d="I film, shoot and design for three SMU organizations, from weekly speaker Reels to yard signs." aria-label="Always worth a shot"><img src="img/bag-camera.png" alt=""></button><button class="it mic" data-t="Pitch perfect" data-d="The best pitches start with listening. I find out what a client really needs, then make the idea sing." aria-label="Pitch perfect"><img src="img/bag-mic.png" alt=""></button><button class="it sun" data-t="Looking into it" data-d="I collect and analyze data with Qualtrics, CloudResearch and Google Analytics, so ideas start with insight, not guesses." aria-label="Looking into it"><img src="img/bag-sunglasses.png" alt=""></button><button class="it hat" data-t="Wearing a lot of hats" data-d="Residence life, sales, advertising, volunteering and a luxury car. Each one got its own look and voice." aria-label="Wearing a lot of hats"><img src="img/bag-hat.png" alt=""></button></div>
+      <div class="tote"><img src="img/bag-tote.png" alt="">
+        <div class="lab" aria-live="polite"><b>Go ahead, snoop</b><p>Everything in here says something about how I work. Pick something up.</p></div></div>
+      <div class="side"><button class="it pho" data-t="Kind of a big dial" data-d="25% more followers for SMU RLSH, 100 new Sales Club members and double the event attendance for Ad Club." aria-label="Kind of a big dial"><img src="img/bag-phone.png" alt=""></button><button class="it pas" data-t="Going places" data-d="I studied accounting and economics at the London School of Economics in summer 2026." aria-label="Going places"><img src="img/bag-passport.png" alt=""></button><button class="it spf" data-t="Good coverage" data-d="350+ Ad Club members kept in the loop, and 1,000+ students and industry guests reached." aria-label="Good coverage"><img src="img/bag-sunscreen.png" alt=""></button><button class="it not" data-t="Duly noted" data-d="Before college I interned at RGVision Media, working on SEO, keyword research and client brand identities." aria-label="Duly noted"><img src="img/bag-notebook.png" alt=""></button></div></div></div></div>
+  <div class="hi"><div class="in"><div class="pola"><img src="img/anika-london.jpg" width="768" height="1024" alt="Anika sitting by the Thames in front of Tower Bridge, London"></div><div><h2>Hi, I'm Anika</h2><p class="lede" style="margin-top:18px">I'm naturally curious about the world around me. From exploring new cities to discovering brands that just get it, I'm always looking for inspiration in unexpected places. I love a good story, a fresh perspective, and ideas that make people feel something.</p><a class="btn" href="#about">More about me</a></div></div></div>
+</section>
+
+<!-- ============ CAMPUS LIVING ============ -->
+<style>
+.cl-hero{background:var(--key) radial-gradient(#14181a4d 1.4px,transparent 1.7px) 0 0/10px 10px;position:relative;padding:clamp(36px,5vw,72px) 0 120px}
+.cl-hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.cl-hero .zoom{transform:rotate(3deg);border:3px solid #14181a;background:#fff}
+.cl-hero>svg{position:absolute;left:0;bottom:-2px;width:100%;height:84px;display:block}
+.tag{display:inline-block;font:clamp(24px,2.2vw,32px)/1 Brush,cursive;background:var(--pop);border:3px solid #14181a;padding:10px 20px 11px;margin-top:20px;transform:rotate(-2deg);text-decoration:none}
+.tag:hover{transform:rotate(1deg)}
+.cl-in{padding:44px 0 72px}.cl-in .lede{font-size:clamp(20px,2vw,26px);line-height:1.45}
+.dh{font-size:30px;margin-top:30px}.cl-in .did{margin-top:12px}.cl-in .did li{border-width:3px;background:#fff}.cl-in .did li:nth-child(odd){background:var(--pop);transform:rotate(-1.5deg)}
+.cl-row .stk{top:-26px;right:-22px;border:3px solid #14181a;background:#ef2f5e;color:#14181a}.bursts div div{transition:transform .4s cubic-bezier(.3,1.7,.5,1)}.bursts div div:hover{transform:rotate(-10deg) scale(1.07)}
+.cl-row{grid-template-columns:58.2fr 80.5fr 75fr;padding-bottom:88px;gap:34px}
+.cl-row .zoom{border:3px solid #14181a}.cl-row figcaption{font:26px/1.1 Brush,cursive;padding-top:14px}
+.cl-row figure:nth-child(1){transform:rotate(-1.5deg)}.cl-row figure:nth-child(2){transform:rotate(1deg)}.cl-row figure:nth-child(3){transform:rotate(-.8deg)}
+.bursts{background:#ef2f5e;color:#14181a;border-block:3px solid #14181a}
+.bursts .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-block:44px}
+.bursts dl>div{width:100%;display:grid;justify-items:center}.bursts div div{width:min(340px,100%);aspect-ratio:1;background:var(--pop);clip-path:polygon(50.0% 0.0%,57.1% 9.6%,67.1% 3.0%,70.5% 14.5%,82.1% 11.7%,81.4% 23.6%,93.3% 25.0%,88.5% 36.0%,99.2% 41.3%,91.0% 50.0%,99.2% 58.7%,88.5% 64.0%,93.3% 75.0%,81.4% 76.4%,82.1% 88.3%,70.5% 85.5%,67.1% 97.0%,57.1% 90.4%,50.0% 100.0%,42.9% 90.4%,32.9% 97.0%,29.5% 85.5%,17.9% 88.3%,18.6% 76.4%,6.7% 75.0%,11.5% 64.0%,0.8% 58.7%,9.0% 50.0%,0.8% 41.3%,11.5% 36.0%,6.7% 25.0%,18.6% 23.6%,17.9% 11.7%,29.5% 14.5%,32.9% 3.0%,42.9% 9.6%);display:grid;align-content:center;justify-items:center;text-align:center}
+.bursts dt{order:2;font:clamp(19px,1.9vw,25px)/1.1 Brush,cursive;max-width:7.6em}.bursts dd{font:clamp(66px,8vw,108px)/.9 Bebas,sans-serif}
+@media(max-width:700px){.cl-hero .in{grid-template-columns:1fr}.cl-row{gap:20px}.cl-row figure:nth-child(3){grid-column:1/-1;width:70%;margin-inline:auto}.cl-hero{padding-bottom:76px}.cl-hero>svg{height:36px}.bursts .in{grid-template-columns:1fr;gap:8px}.bursts div div{width:270px}}
+</style>
+<section id="p-campus-living" data-w="campus-living">
+  <div class="cl-hero"><div class="in"><div><h1>Campus Living</h1><p class="role">Student Marketing Coordinator <u class="now">Current job</u><span>August 2025 to present</span></p><a class="tag" href="https://www.instagram.com/smu_rlsh/">@smu_rlsh</a></div>
+    <figure><button class="zoom" data-note="The offline half of the campaign: wear your commons merch on Thursday, win a prize."><img src="img/rlsh-yardsign.jpg" width="922" height="692" alt="Yard sign: Get Caught in Your Gear, every Thursday. Wear your commons merch to win prizes from the RLSH Street Team."></button></figure></div>
+    <svg viewBox="0 0 1200 84" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 60C40 0 90 0 140 44S240 84 300 34 420 6 470 50 590 80 640 36 750 0 800 46 920 84 970 38 1080 4 1130 44 1190 70 1215 40V100H-10Z" fill="#fff" stroke="#14181a" stroke-width="3" vector-effect="non-scaling-stroke"/></svg></div>
+  <div class="cl-in in"><p class="lede">Social content and campaign packages for SMU Residence Life and Student Housing (RLSH), online and out on the lawn. I work with SMU Commons and university staff to keep every post and sign on brand.</p><h3 class="dh">What I did</h3><ul class="did"><li>Reels</li><li>Stories</li><li>Carousels</li><li>Flyers and graphics</li><li>Yard signs</li><li>Campaign packages</li></ul></div>
+  <div class="row cl-row in">
+    <figure class="phone"><span class="stk"><b>+25%</b>following in three months</span><button class="zoom" data-note="The Street Team heads out to catch students in their gear."><img src="img/rlsh-reel.jpg" width="528" height="907" alt="Reel still: two students in RLSH Street Team shirts holding gift bags, captioned Get Caught In Your Gear"></button><figcaption>Reel feature</figcaption></figure>
+    <figure><button class="zoom" data-note="A postcard to the whole SMU community, sent through the feed."><img src="img/rlsh-summer.jpg" width="660" height="820" alt="Postcard-style graphic reading Have a Great Summer, addressed to the SMU community"></button><figcaption>Carousel, first slide</figcaption></figure>
+    <figure><button class="zoom" data-note="The cover that opens our move-in day recap."><img src="img/rlsh-movein.jpg" width="438" height="584" alt="Move-In Recap cover over a photo of a residential commons with a welcome banner"></button><figcaption>Reel cover</figcaption></figure>
+  </div>
+  <div class="bursts"><dl class="in"><div><div><dt>social following growth in three months</dt><dd>25%</dd></div></div><div><div><dt>posts every week</dt><dd>2+</dd></div></div><div><div><dt>campaign packages each semester</dt><dd>4+</dd></div></div></dl></div>
+</section>
+
+<!-- ============ SALES CLUB ============ -->
+<style>
+.sc-hero{background:var(--key);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.sc-hero>div{padding:clamp(40px,5vw,80px) 40px clamp(40px,5vw,72px) max(20px,calc(50vw - 620px));display:flex;flex-direction:column;justify-content:center}
+.sc-hero h1{font-size:clamp(72px,11vw,168px)}
+.sc-hero .lede{margin-top:26px;color:#dfe5ef}.sc-hero .at{margin-top:22px;font-weight:700;font-size:19px;text-underline-offset:6px;text-decoration-color:var(--pop);text-decoration-thickness:3px;width:max-content}
+.sc-hero img{width:100%;height:100%;min-height:520px;object-fit:cover;object-position:60% 50%}
+.redbar{height:12px;background:var(--pop)}
+.sc-work{padding:84px 0}.sc-work .did{margin:12px 0 44px}.sc-row .stk{top:15%;left:-18px;max-width:8.5em;transform:none;color:#fff}.sc-row figure:hover .stk{transform:translateX(8px)}@media(max-width:700px){.sc-row .stk{top:-22px;left:-8px}.cl-row .stk{right:-4px}}.sc-work h2{margin-bottom:26px;max-width:15em}
+.sc-row{grid-template-columns:58.2fr 69.7fr 80.7fr}
+.sc-row .zoom{border:1px solid #c9d0dc}.sc-row figcaption{border-top:3px solid var(--pop);margin-top:14px;padding-top:12px;font-size:16px;line-height:1.45}.sc-row h3{font-weight:800}
+.sc-num{background:var(--key);color:#fff}.sc-num .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.7fr) minmax(0,1.15fr);gap:40px;align-items:center;padding-block:0}
+.sc-num dl{padding-block:56px;display:contents}.sc-num dt{font-size:19px;color:#dfe5ef;max-width:12em;line-height:1.4}.sc-num dl div{display:flex;flex-direction:column-reverse}.sc-num dd{font:clamp(84px,10.5vw,152px)/.9 Bebas,sans-serif}
+.sc-num img{width:100%;height:340px;object-fit:cover;object-position:20% 50%}
+@media(max-width:820px){.sc-hero{grid-template-columns:1fr}.sc-hero>div{padding:44px 20px}.sc-hero img{min-height:0;height:auto}.sc-work{padding:56px 0}.sc-num .in{grid-template-columns:1fr 1fr;gap:28px 20px;padding-top:44px}.sc-num img{grid-column:1/-1;order:3;height:auto;width:calc(100% + 40px);max-width:none;margin-inline:-20px}}
+@media(max-width:700px){.sc-row figure:nth-child(3){grid-column:1/-1}.sc-num dd{font-size:min(17vw,84px)}.sc-num .in{align-items:start}}
+</style>
+<section id="p-sales-club" data-w="sales-club">
+  <div class="sc-hero"><div><h1>After the Meeting</h1><p class="role">VP of Marketing<span>August 2026 to present</span></p><p class="lede">I lead brand and recruitment campaigns for a 250+ member club. Instagram, filmed at weekly meetings, speaks to students. LinkedIn puts our guest speakers in front of professionals.</p><a class="at" href="https://www.instagram.com/smusalesclub/">@smusalesclub</a></div><img src="img/sales-table.jpg" width="924" height="607" alt="Sales Club members seated at a table, listening to a speaker"></div>
+  <div class="redbar"></div>
+  <div class="sc-work in"><h2>Three formats for the people in the room and the ones who missed it</h2><h3>What I did</h3><ul class="did"><li>Speaker interview Reels</li><li>Instagram grid posts</li><li>LinkedIn posts</li><li>Recruitment campaigns</li></ul>
+    <div class="row sc-row">
+      <figure class="phone"><span class="stk"><b>3,000+</b>views across speaker Reels</span><button class="zoom" data-note="A short interview filmed right where the talk happened."><img src="img/sales-reel.jpg" width="396" height="680" alt="Speaker Reel still with Evan York, President of Legacy Industrial Coatings"></button><figcaption><h3>Speaker Reel</h3>Evan York, President, Legacy Industrial Coatings</figcaption></figure>
+      <figure><button class="zoom" data-note="A carousel on her career journey in treasury and finance."><img src="img/sales-post.jpg" width="396" height="568" alt="Instagram grid post showing a full classroom during a guest talk"></button><figcaption><h3>Speaker grid post</h3>Linda Alvarez, J.P. Morgan Chase</figcaption></figure>
+      <figure><button class="zoom" data-note="The professional version: her advice on interview strategies."><img src="img/sales-linkedin.jpg" width="528" height="654" alt="LinkedIn post with a group photo, welcoming Stefani Hoffman of Enterprise Mobility"></button><figcaption><h3>LinkedIn post</h3>Stefani Hoffman, Enterprise Mobility</figcaption></figure>
+    </div></div>
+  <div class="sc-num"><div class="in"><dl><div><dt>views on speaker interview Reels</dt><dd>3,000+</dd></div><div><dt>new members recruited in one semester</dt><dd>100</dd></div></dl><img src="img/sales-talk.jpg" width="924" height="721" alt="Two members talking across a table"></div></div>
+</section>
+
+<!-- ============ AD CLUB ============ -->
+<style>
+[data-w=ad-club]{background:radial-gradient(90% 60% at 100% 0,#c9803a 0,#7d7a48 38%,transparent 75%),var(--bg)!important}
+.ac-hero{padding:clamp(44px,6vw,90px) 0 clamp(36px,4vw,56px);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;align-items:end}
+.ac-hero a{display:inline-block;margin-top:16px;font:32px/1 Bebas,sans-serif;color:#ffc67e;text-underline-offset:6px;text-decoration-thickness:2px}
+.ah{font-size:28px;font-weight:400;margin-top:20px}.ac-hero .did{margin-top:8px}
+.film .zoom::before{content:"";position:absolute;inset:18px;z-index:1;opacity:0;transform:scale(1.08);transition:.25s;--c:#fff;background:linear-gradient(var(--c),var(--c)) 0 0/34px 3px,linear-gradient(var(--c),var(--c)) 0 0/3px 34px,linear-gradient(var(--c),var(--c)) 100% 0/34px 3px,linear-gradient(var(--c),var(--c)) 100% 0/3px 34px,linear-gradient(var(--c),var(--c)) 0 100%/34px 3px,linear-gradient(var(--c),var(--c)) 0 100%/3px 34px,linear-gradient(var(--c),var(--c)) 100% 100%/34px 3px,linear-gradient(var(--c),var(--c)) 100% 100%/3px 34px;background-repeat:no-repeat}
+.film .zoom::after{content:"";position:absolute;top:32px;right:32px;width:16px;height:16px;border-radius:50%;background:#ff2d3d;opacity:0}
+.film .zoom:hover::before,.film .zoom:focus-visible::before{opacity:1;transform:none}.film .zoom:hover::after,.film .zoom:focus-visible::after{opacity:1;animation:rec 1s steps(2,jump-none) infinite}@keyframes rec{to{opacity:.15}}
+.film .note-on{inset:auto 34px 34px 34px;background:#0e0b14d9;color:#fff;padding:12px 14px;opacity:0;transform:none;transition:opacity .25s}.film .zoom:hover .note-on,.film .zoom:focus-visible .note-on{opacity:1}
+.film{background:#0e0b14;padding:58px 0;overflow-x:auto;position:relative;scroll-snap-type:x proximity;scroll-padding-inline:16px;scrollbar-color:#f2a54a #0e0b14}
+.film .reel{display:grid;grid-template-columns:150fr 77.3fr 103.8fr;gap:16px;width:max(100%,1040px);padding-inline:16px;position:relative}
+.film .reel::before,.film .reel::after{content:"";position:absolute;left:0;right:0;height:24px;top:-41px;background:repeating-linear-gradient(90deg,transparent 0 16px,#fdf3e3 16px 42px,transparent 42px 58px)}
+.film .reel::after{top:auto;bottom:-41px}
+.film figure{scroll-snap-align:start}
+.caps{display:grid;grid-template-columns:150fr 77.3fr 103.8fr;gap:16px;padding:18px 16px 0;font:30px/1 Bebas,sans-serif}
+.ac-num{padding:72px 0 88px}.ac-num dl{display:grid;grid-template-columns:1fr 1.3fr;gap:56px 32px}.ac-num dl div{display:flex;flex-direction:column-reverse}
+.ac-num dd{font:clamp(100px,14vw,200px)/.85 Bebas,sans-serif;color:var(--pop)}.ac-num dt{font-size:20px;padding-top:10px}
+.mcap{display:none}
+@media(max-width:1040px){.caps{display:none}.mcap{display:block;font:26px/1 Bebas,sans-serif;padding-top:12px;color:#fdf3e3}}
+@media(max-width:700px){.film .reel{width:760px}.ac-hero{grid-template-columns:1fr;gap:24px}.ac-num dl{grid-template-columns:1fr}}
+</style>
+<section id="p-ad-club" data-w="ad-club">
+  <div class="ac-hero in"><div><h1>Behind the Camera</h1><p class="role">VP of Communications<span>August 2026 to present</span></p><a href="https://www.instagram.com/adclubsmu/">@adclubsmu</a></div><div><p class="lede">I lead communications for a 350+ member club across Instagram, Outlook and GroupMe, and I photograph and film two events every month.</p><h3 class="ah">What I did</h3><ul class="did"><li>Event photos and video</li><li>Promo graphics</li><li>Agency tour promotion with the Temerlin Advertising Institute</li><li>AI-assisted copy workflow</li></ul></div></div>
+  <div class="film" tabindex="0" role="group" aria-label="Film strip of Ad Club work"><div class="reel">
+    <figure><button class="zoom" data-note="Event photos for the club's feed."><img src="img/ad-event.jpg" width="1200" height="800" alt="Four people smiling together at an outdoor evening event"></button><figcaption class="mcap">Event coverage</figcaption></figure>
+    <figure><button class="zoom" data-note="Where, when and how to sign up, in one graphic."><img src="img/ad-promo.jpg" width="674" height="872" alt="Promo graphic: Ad Club Agency Tour at Slingshot"></button><figcaption class="mcap">Event promo</figcaption></figure>
+    <figure><button class="zoom" data-note="A look inside the agency for anyone who couldn't make it."><img src="img/ad-tour.jpg" width="663" height="639" alt="Students listening to agency staff in an open office during a tour"></button><figcaption class="mcap">Agency tour</figcaption></figure>
+  </div></div>
+  <div class="caps" aria-hidden="true"><span>Event coverage</span><span>Event promo</span><span>Agency tour</span></div>
+  <div class="ac-num in"><dl><div><dt>members kept in the loop</dt><dd>350+</dd></div><div><dt>students and industry guests reached</dt><dd>1,000+</dd></div><div><dt>event attendance, doubled</dt><dd>2x</dd></div><div><dt>less time spent on copywriting, with a consistent brand voice</dt><dd>50%</dd></div></dl></div>
+</section>
+
+<!-- ============ THE BIG EVENT ============ -->
+<style>
+.be-hero{background:var(--key);padding:clamp(40px,5vw,76px) 0 28px}.be-hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 56px;align-items:end}
+.be-hero h1{color:#1f6b34}.be-hero h3,.be-hero .role{font-family:Besley,serif}.be-hero h3{margin-top:20px;font-size:19px}.be-hero .did{margin-top:10px}.be-hero .did li{border-radius:30px;border-color:#2a7d40;background:#f3f2ee}
+.be-at{display:inline-grid;place-items:center;min-height:48px;margin-top:18px;padding:0 22px;border-radius:30px;background:#2a7d40;color:#fff;font:700 19px/1 Besley,serif;text-decoration:none}.be-at:hover{background:#17552a}
+.be-globe{position:relative;background:#2a7d40;color:#fff;text-align:center}
+.be-globe canvas{position:absolute;inset:0 0 auto;width:100%;cursor:grab;touch-action:pan-y}.be-globe canvas:active{cursor:grabbing}
+.be-globe>div{position:relative;pointer-events:none;padding:var(--drop,300px) 20px 76px}
+.be-globe b{display:block;font:400 clamp(120px,17vw,250px)/.84 Bebas,sans-serif}.be-globe p{font:700 clamp(19px,2vw,26px)/1.4 Besley,serif;margin-top:12px}.be-globe p+p{font:500 17px/1.5 Figtree,sans-serif;margin-top:8px}
+.be-work{padding:84px 0 96px}.be-work h2{color:#1f6b34;margin-bottom:34px;max-width:16em}
+.be-pics{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:auto auto;gap:30px 34px}
+.be-pics .zoom{border-radius:14px}.be-pics figcaption{font:700 18px/1.35 Besley,serif;padding-top:12px}
+.be-pics .tall{grid-column:2;grid-row:1/3;display:flex;flex-direction:column}.be-pics .tall .zoom{flex:1}.be-pics .tall img{height:100%;object-fit:cover;object-position:18% 50%}
+@media(max-width:760px){.be-hero .in,.be-pics{grid-template-columns:minmax(0,1fr)}.be-pics .tall{grid-column:1;grid-row:auto}.be-work{padding:56px 0 64px}}
+</style>
+<section id="p-big-event" data-w="big-event">
+  <div class="be-hero"><div class="in"><div><h1>Down to Earth</h1><p class="role">Mar-Comm Committee<span>August 2025 to present</span></p><a class="be-at" href="https://www.instagram.com/bigeventsmu/">@bigeventsmu</a></div><div><p class="lede">I support marketing strategy for The Big Event, a volunteer event in Dallas, and oversee the design, vendors and merch logistics behind it.</p><h3>What I do</h3><ul class="did"><li>Marketing strategy</li><li>Design oversight</li><li>Vendor sourcing</li><li>Merch logistics</li></ul></div></div></div>
+  <div class="be-globe"><canvas class="world" role="img" aria-label="130 paper-doll volunteers holding hands around a globe"></canvas><div><b>130+</b><p>volunteers mobilized</p><p>There are 130 of them holding hands up there. Give the world a spin.</p></div></div>
+  <div class="be-work in"><h2>Good looks for a good cause</h2><div class="be-pics">
+    <figure><button class="zoom" data-note="People holding hands around a heart-shaped Earth, ready to wear to a cleanup."><img src="img/big-shirts.jpg" width="1320" height="833" alt="Heather gray shirts printed with The Big Event and people holding hands around a heart-shaped Earth"></button><figcaption>Event shirts</figcaption></figure>
+    <figure class="tall"><button class="zoom" data-note="This is what all the planning is for."><img src="img/big-cleanup.jpg" width="1320" height="1278" alt="Volunteers smiling while they pick up litter on a wooded trail"></button><figcaption>Volunteers at work</figcaption></figure>
+    <figure><button class="zoom" data-note="Hard to miss with balloon letters this big."><img src="img/big-table.jpg" width="1320" height="866" alt="Three students at The Big Event table on the SMU lawn, with giant red and blue balloon letters behind them"></button><figcaption>On campus</figcaption></figure>
+  </div></div>
+</section>
+
+<!-- ============ PORSCHE ============ -->
+<style>
+.po-hero{padding:clamp(48px,6vw,96px) 0 0;position:relative}
+.po-hero h1{font-size:clamp(80px,15.4vw,236px);line-height:.84;white-space:nowrap}
+.po-hero .in>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;padding:32px 0 52px;align-items:start}
+.po-hero h2{font:400 clamp(17px,1.7vw,23px)/1.5 Michroma,sans-serif}
+.po-hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px 300px at var(--mx,78%) var(--my,30%),#d5001c66,transparent 70%)}.po-hero .in{position:relative}
+.made .stk{bottom:-24px;right:-12px;transform:none;font:400 13px/1.5 Michroma,sans-serif;background:#d5001c}.made .stk b{font-size:44px}.made figure:hover .stk{transform:translateY(-6px)}
+.light{height:4px;background:#ff1a35;box-shadow:0 0 14px 2px #ff1a35,0 0 70px 14px #d5001c99;position:relative;z-index:1}
+.on .light{animation:lit .9s cubic-bezier(.2,.8,.2,1) both}@keyframes lit{from{clip-path:inset(-120px 50%);opacity:.2}to{clip-path:inset(-120px 0)}}
+.po-cover{background:linear-gradient(#24040a,#000 420px);padding:80px 0 96px}.po-cover .zoom{border:1px solid #33363a}
+.find{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(32px,6vw,96px);align-items:end;padding-bottom:104px}
+.find h2,.made h2{margin-bottom:18px}
+.rank{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;list-style:none;margin:0;padding:0}
+.rank li{border-top:4px solid #44484c;padding-top:14px;font:clamp(38px,5vw,72px)/1 Bebas,sans-serif;color:#7d8388}
+.rank li.p{border-color:#ff1a35;color:#fff;box-shadow:0 -14px 26px -14px #d5001c}.rank small{display:block;font:400 clamp(9.5px,1.05vw,13px)/1.4 Michroma,sans-serif}
+.note{color:#a9afb4;font-size:16px;margin-top:20px}
+.made{border-top:1px solid #2b2d2f;padding-block:88px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.made.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.po-hero h3,.made h3{font-weight:400;font-size:15px;margin:26px 0 6px}.made p{max-width:32em}
+.made .zoom{border:1px solid #33363a}
+@media(max-width:760px){.po-hero h1{white-space:normal;font-size:min(31vw,190px)}.po-hero .in>div,.find,.made,.made.flip{grid-template-columns:1fr}.po-cover{padding:44px 0 60px}.find{padding-bottom:64px}.made{padding-block:56px}.made.flip figure{order:-1}}
+</style>
+<section id="p-porsche" data-w="porsche">
+  <div class="po-hero"><div class="in"><h1>Special Delivery</h1><div><h2>AEF USPS Case Competition</h2><div><p class="lede">A full advertising campaign for the United States Postal Service, developed in my advertising courses at SMU. It uses direct mail to make Porsche part of everyday life.</p><h3>My part</h3><p class="lede">On a team of six, I conducted research and analyzed data to help shape the campaign.</p></div></div></div></div>
+  <div class="light"></div>
+  <div class="po-cover"><div class="in"><button class="zoom"><img src="img/porsche-cover.jpg" width="1210" height="658" alt="Campaign deck cover: Share the Dream, a direct mail campaign that makes Porsche part of everyday life"></button><p class="note">Student competition work, not commissioned by Porsche.</p></div></div>
+  <div class="find in"><div><h2>What we learned</h2><p>Our survey of 185 people ranked Porsche 5th of 6 luxury brands for everyday needs, the factor most tied to considering one.</p></div>
+    <div><ol class="rank" aria-label="Porsche ranked fifth of six luxury brands for everyday needs"><li>1</li><li>2</li><li>3</li><li>4</li><li class="p">5<small>Porsche</small></li><li>6</li></ol><p class="note">Luxury brands ranked on everyday needs, 185 survey responses</p></div></div>
+  <div class="made in"><figure><button class="zoom" data-note="Fold it, slide your phone in, and take the drive."><img src="img/porsche-mailer.jpg" width="622" height="403" alt="Mailer printed with clouds and a winding road, shown flat, folded into a VR viewer, and with its test drive invitation"></button></figure><div><h2>Share the Dream</h2><p>A mailed invitation to test drive a Porsche, with a detachable piece to give a friend. The mailer itself folds into a VR viewer.</p></div></div>
+  <div class="made flip in"><div><h2>Dream Into Drive</h2><p>A pop-up that travels to 12 U.S. cities and lets people take the drive before they visit the dealership.</p><h3>Also in the campaign</h3><p>Instagram and Facebook ads.</p></div><figure><span class="stk"><b>12</b>U.S. cities</span><button class="zoom" data-note="Planned as a two-month tour of Porsche dealerships."><img src="img/porsche-popup.jpg" width="591" height="332" alt="Deck slide for Dream Into Drive, showing a driver's view through a Porsche windshield toward mountains"></button></figure></div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<style>
+.ab{background:#fff}.ab-top{background:#5cc3cf url(img/water.jpg) 30% 50%/cover;height:clamp(150px,22vw,300px)}
+.ab .in{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start;padding-bottom:88px}
+.ab .pola{max-width:none;width:100%;margin-top:calc(clamp(150px,22vw,300px)*-.62);padding-bottom:76px}
+.ab h1{font-size:clamp(76px,9.5vw,140px);color:#2586a9;padding-top:44px;margin-bottom:22px}.ab p+p{margin-top:18px}
+.facts{background:#e2f5f8}.facts dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;padding-block:60px}
+.facts dt{font:34px/1 Bebas,sans-serif;color:#1f7a9b;margin-bottom:10px}.facts dd{font-size:16px;line-height:1.55}
+@media(max-width:820px){.ab .in{grid-template-columns:1fr;gap:12px;padding-bottom:56px}.ab .pola{max-width:330px;margin-inline:auto}.facts dl{grid-template-columns:1fr 1fr}}
+@media(max-width:440px){.facts dl{grid-template-columns:1fr}}
+</style>
+<section id="p-about" data-w="about">
+  <div class="ab"><div class="ab-top"></div><div class="in"><div class="pola"><img src="img/anika-london.jpg" width="768" height="1024" alt="Anika sitting by the Thames in front of Tower Bridge, London"></div>
+    <div><h1>Hi, I'm Anika</h1><p class="lede">I'm an Austin, Texas native currently studying Advertising at Southern Methodist University, with a minor in Business. I chose marketing because it brings together two things I love: creativity and strategy. I'm fascinated by the way brands tell stories, connect with people, and turn big ideas into something meaningful.</p><p class="lede">Outside the classroom, you'll probably find me discovering a new favorite coffee shop, rewatching my favorite shows, and of course, never skipping the ads. I'm always looking for inspiration, asking questions, and finding new ways to see the world. I believe the best ideas come from staying curious, and I'm excited to see where that curiosity takes me!</p></div></div></div>
+  <div class="facts"><dl class="in"><div><dt>Studying</dt><dd>B.A. in Advertising, minor in Business<br>SMU, May 2028</dd></div><div><dt>Abroad</dt><dd>London School of Economics<br>Accounting and economics, summer 2026</dd></div><div><dt>Interned</dt><dd>RGVision Media<br>SEO and client brand identities</dd></div><div><dt>Involved</dt><dd>The Big Event marketing committee, American Marketing Association, Alpha Delta Pi</dd></div></dl></div>
+<style>
+.certs{padding:84px 0 92px;background:#fff}.certs h2{color:#2586a9;font-size:clamp(52px,7vw,100px);margin-bottom:34px}
+.stamps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:22px}
+.stamps li{flex:0 1 calc(20% - 18px);filter:drop-shadow(0 8px 14px #1b7ea233);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}.stamps li:nth-child(odd){transform:rotate(-2deg)}.stamps li:nth-child(even){transform:rotate(1.5deg)}.stamps li:hover{transform:rotate(3deg) scale(1.05)}
+.stamps div{background:#fff;padding:18px;height:100%;-webkit-mask:radial-gradient(circle 5px,#0000 97%,#000) -9px -9px/18px 18px round,linear-gradient(#000,#000) 50%/calc(100% - 14px) calc(100% - 14px) no-repeat;mask:radial-gradient(circle 5px,#0000 97%,#000) -9px -9px/18px 18px round,linear-gradient(#000,#000) 50%/calc(100% - 14px) calc(100% - 14px) no-repeat}
+.stamps p{background:var(--c);color:#0b3c5d;height:100%;min-height:350px;padding:24px 14px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;font-weight:700;font-size:16px;line-height:1.3;outline:2px solid #2f5a85;outline-offset:-9px}.stamps img{width:min(106%,196px);max-width:none;height:auto;margin:auto 0;align-self:center;flex:none;transform:rotate(-8deg);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}.stamps li:nth-child(even) img{transform:rotate(7deg)}.stamps li:nth-child(5) img{transform:rotate(-4deg)}@media(hover:hover){.stamps li:hover img{animation:ink .35s ease-in}}@keyframes ink{0%{transform:rotate(4deg) scale(1.5);opacity:0}70%{transform:rotate(-8deg) scale(.95);opacity:1}}.stamps b{font:400 clamp(30px,2.4vw,34px)/.94 Bebas,sans-serif;min-height:1.88em;display:grid;place-items:center}
+@media(max-width:1120px){.stamps li{flex-basis:calc(33.3% - 16px)}}@media(max-width:480px){.stamps{gap:12px}.stamps li{flex-basis:calc(50% - 6px)}.stamps div{padding:14px}.stamps p{min-height:280px;padding:20px 13px 17px;font-size:14px;outline-offset:-7px}.stamps b{font-size:25px}.stamps img{width:min(112%,128px)}}
+</style>
+  <div class="certs"><div class="in"><h2>Stamped and certified</h2><ul class="stamps"><li style="--c:#d3e2ee"><div><p><b>Digital Marketing</b><img src="img/ink-ut.png" width="400" height="400" alt="">UT Austin</p></div></li><li style="--c:#f6eedb"><div><p><b>Google Analytics</b><img src="img/ink-analytics.png" width="400" height="400" alt="">Google</p></div></li><li style="--c:#d3e2ee"><div><p><b>Entrepre&shy;neurship</b><img src="img/ink-columbia.png" width="400" height="400" alt="">Columbia University</p></div></li><li style="--c:#f6eedb"><div><p><b>Excel</b><img src="img/ink-excel.png" width="400" height="400" alt="">Microsoft</p></div></li><li style="--c:#d3e2ee"><div><p><b>Copilot and PowerPoint</b><img src="img/ink-powerpoint.png" width="400" height="400" alt="">Microsoft</p></div></li></ul></div></div>
+<style>
+.swim{background:linear-gradient(#2a9fb033,#2a9fb033),#5cc3cf url(img/water.jpg) 50% 50%/cover;color:#fff;position:relative;overflow:hidden}
+.swim .in{padding-top:52px;pointer-events:none;position:relative}.swim h2{font-size:clamp(56px,8vw,112px);text-shadow:0 2px 26px #1b7ea2cc}.swim p{font-size:19px;font-weight:700;color:#0b3c5d;background:#fff;display:inline-block;padding:4px 12px;margin-top:10px}
+.sea{list-style:none;margin:0;padding:24px;height:500px;position:relative;display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+.sea li{width:188px;height:188px;border-radius:50%;display:grid;place-items:center;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;--f:url(img/float-blue.png);background:radial-gradient(circle closest-side,#fff 0 60%,#0b3c5d 61% 63%,#fff0 64%),var(--f) 50%/100% 100%;filter:drop-shadow(8px 14px 9px #0b4f6b73);-webkit-text-stroke:.5px #0b3c5d;font:400 27px/.95 Bebas,sans-serif;color:#0b3c5d;text-align:center;padding-top:3px;will-change:transform}
+.sea .lg{font-size:18px;-webkit-text-stroke-width:.2px}.sea .lg div{display:grid;justify-items:center;gap:6px}.sea .lg img{width:60px;height:60px;pointer-events:none}.sea .long{line-height:.88}.sea .lg div:has(.long){gap:3px}.sea .lg div:has(.long) img{transform:scale(.84);transform-origin:50% 100%;margin-top:-8px}
+.sea.live li{position:absolute;left:0;top:0}.sea li:nth-child(3n+2){--f:url(img/float-yellow.png)}.sea li:nth-child(3n){--f:url(img/float-pink.png)}.sea li:active{cursor:grabbing}
+@media(max-width:1040px){.sea .lg{font-size:15.5px}.sea .lg img{width:50px;height:50px}.sea{height:560px}.sea li{width:158px;height:158px;font-size:22.5px}}
+@media(max-width:600px){.sea{height:640px}.sea li.lg{font-size:12.5px}.sea .lg div{gap:4px}.sea .lg img{width:37px;height:37px}.sea li{width:120px;height:120px;font-size:17px;-webkit-text-stroke-width:.3px}}
+</style>
+  <div class="swim"><div class="in"><h2>In my element</h2><p>Tools and platforms I work with. Give them a push.</p></div><ul class="sea"><li class="lg"><div><img src="img/tool-photoshop.png" width="240" height="240" alt="" draggable="false">Photoshop</div></li><li class="lg"><div><img src="img/tool-illustrator.png" width="240" height="240" alt="" draggable="false">Illustrator</div></li><li class="lg"><div><img src="img/tool-indesign.png" width="240" height="240" alt="" draggable="false">InDesign</div></li><li class="lg"><div><img src="img/tool-canva.png" width="240" height="240" alt="" draggable="false">Canva</div></li><li class="lg"><div><img src="img/tool-analytics.png" width="240" height="240" alt="" draggable="false"><span class="long">Google<br>Analytics</span></div></li><li class="lg"><div><img src="img/tool-premiere.png" width="240" height="240" alt="" draggable="false">Premiere Pro</div></li><li class="lg"><div><img src="img/tool-lightroom.png" width="240" height="240" alt="" draggable="false">Lightroom</div></li><li class="lg"><div><img src="img/tool-excel.png" width="240" height="240" alt="" draggable="false">Excel</div></li><li class="lg"><div><img src="img/tool-powerpoint.png" width="240" height="240" alt="" draggable="false">PowerPoint</div></li><li class="lg"><div><img src="img/tool-chatgpt.png" width="240" height="240" alt="" draggable="false">ChatGPT</div></li><li class="lg"><div><img src="img/tool-claude.png" width="240" height="240" alt="" draggable="false">Claude</div></li></ul></div>
+</section>
+
+<!-- ============ RESUME ============ -->
+<style>
+.rs-top{background:linear-gradient(90deg,#2a9fb066,#2a9fb000 70%),#5cc3cf url(img/water.jpg) 30% 50%/cover;color:#fff;padding:clamp(40px,5vw,72px) 0 clamp(30px,4vw,52px)}.rs-top h1{text-shadow:0 2px 30px #0f7488b3}
+.rs-top p{display:inline-block;background:#fff;color:#0b3c5d;font-weight:600;padding:8px 16px;margin-top:18px;overflow-wrap:anywhere}
+.rs{padding-bottom:40px}.rs>div{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px 48px;padding-block:52px}.rs>div+div{border-top:2px solid #c9ecf2}
+.rs h2{color:#2586a9;font-size:clamp(38px,3.6vw,50px)}
+.rs article{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px}.rs article+article{margin-top:34px}.rs h3{font-size:20px}.rs time{font-weight:600;color:#1f7a9b}.rs ul{grid-column:1/-1;margin:10px 0 0;padding-left:20px;max-width:44em}.rs li+li{margin-top:6px}.rs li::marker{color:#4db3cf}
+.rs dl{display:grid;gap:18px}.rs dt{font-weight:700}.rs dd{max-width:44em}
+@media(max-width:760px){.rs>div{grid-template-columns:1fr;padding-block:36px}.rs article{grid-template-columns:1fr}}
+</style>
+<section id="p-resume" data-w="about">
+  <div class="rs-top"><div class="in"><h1>Resume</h1><p>Anika Bagare, Austin, TX<br>anika.bagare@gmail.com</p></div></div>
+  <div class="rs in"><div><h2>Education</h2><div><article><div><h3>B.A. in Advertising (Digital Media Strategy), Minor in Business</h3><p>Southern Methodist University (SMU)</p></div><time>May 2028</time><ul><li>GPA: 3.67</li><li>SMU Founders' Scholarship</li></ul></article><article><div><h3>Summer Study Abroad (Accounting &amp; Economics)</h3><p>London School of Economics and Political Science</p></div><time>Summer 2026</time></article></div></div><div><h2>Work and leadership</h2><div><article><div><h3>Student Marketing Coordinator</h3><p>SMU Residence Life and Student Housing, Dallas, TX</p></div><time>Aug 2025 – Present</time><ul><li>Grew RLSH social following by 25% in 3 months through original Reels, carousels, and Stories on a consistent 2+ posts/week schedule</li><li>Coordinate with SMU Commons and university staff to publish on-brand content across channels, ensuring alignment with SMU brand standards</li><li>Design digital and print collateral (flyers, graphics, yard signs), delivering 4+ campaign packages per semester</li></ul></article><article><div><h3>VP of Communications</h3><p>SMU Advertising Club, Dallas, TX</p></div><time>Aug 2026 – Present</time><ul><li>Lead communications strategy for a 350+ member organization across Instagram, Outlook, and GroupMe, doubling event attendance and improving member retention by 100%</li><li>Partnered with the Temerlin Advertising Institute to co-promote agency tours, panels, and workshops, expanding reach to 1,000+ students and industry guests</li><li>Photograph and film 2 monthly club events, producing recap content that is repurposed across channels</li><li>Built an AI-assisted content workflow (ChatGPT, Claude) to cut copywriting time by 50% while keeping a consistent brand voice</li></ul></article><article><div><h3>VP of Marketing</h3><p>SMU Sales Club, Dallas, TX</p></div><time>Aug 2026 – Present</time><ul><li>Lead brand and recruitment campaigns for a 250+ member organization, recruiting 100 new members in one semester</li><li>Developed a dual-platform content strategy: student-focused Instagram content (filmed at weekly meetings) to drive engagement, plus polished LinkedIn posts promoting guest speakers</li><li>Produce weekly Instagram Reels featuring post-meeting speaker interviews, generating 3,000+ views and strengthening relationships with industry professionals</li></ul></article><article><div><h3>Marketing Intern</h3><p>RGVision Media, Remote</p></div><time>May 2023 – Aug 2023</time><ul><li>Supported SEO optimization and keyword research for client accounts</li><li>Collaborated with graphic designers to develop client brand identities, visual assets, and style guides</li></ul></article><article><div><h3>Teacher and Grader</h3><p>Kumon Learning Center</p></div><time>Jan 2022 – May 2024</time><ul><li>Taught foundational math and English concepts to students ages 3-12</li><li>Managed attendance tracking and student records using Excel and Google Sheets</li></ul></article></div></div><div><h2>Volunteering</h2><div><article><div><h3>Mar-Comm Committee</h3><p>The Big Event, Dallas, TX</p></div><time>Aug 2025 – Present</time><ul><li>Support marketing strategy and oversee design, vendor sourcing, and merchandise logistics for an event mobilizing 130+ volunteers</li></ul></article><article><div><h3>VP of Leadership and Volunteer</h3><p>National Charity League (NCL), Austin, TX</p></div><time>Dec 2020 – Jul 2024</time><ul><li>Completed 100+ volunteer hours across Central Texas Food Bank, Ronald McDonald House, and Mobile Loaves &amp; Fishes</li></ul></article></div></div><div><h2>Skills and activities</h2><dl><div><dt>Marketing and content</dt><dd>Social media strategy, Instagram Reels/stories/carousels, photo and video production, copywriting, SEO and keyword research</dd></div><div><dt>AI and analytics</dt><dd>Generative AI copywriting and prompting (ChatGPT, Claude), Copilot, sentiment analysis, qualitative text mining</dd></div><div><dt>Design and software</dt><dd>Adobe Creative Cloud (Photoshop, Illustrator, InDesign), Canva, MS Excel (Data Modeling), PowerPoint</dd></div><div><dt>Certifications</dt><dd>Google Analytics; Microsoft Excel; Microsoft Copilot &amp; PowerPoint; UT Austin Digital Marketing; Columbia University Entrepreneurship</dd></div><div><dt>Activities</dt><dd>American Marketing Association (AMA), Alpha Delta Pi sorority, Concordia Collegiate Treble Choir (section leader)</dd></div></dl></div></div>
+</section>
+</main>
+
+<style>
+.next{display:block;text-decoration:none;background:var(--key);color:var(--on);padding:44px 0;border-top:6px solid var(--pop)}
+.next .in{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 24px}.next b{font:400 clamp(52px,8vw,112px)/.9 Bebas,sans-serif}.next span{font-size:19px;font-weight:600}
+.next:hover b{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
+.next[hidden]{display:none}.next[data-w=about]{color:#0b3c5d;background:#c9ecf2;border-color:#fff}
+footer{background:#8dd5e1;color:#0b3c5d;padding:36px 0}footer .in{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center}
+footer b{font:400 34px/1 Bebas,sans-serif;margin-right:auto}
+.contact{display:flex;flex-wrap:wrap;gap:12px}.contact:empty{display:none}.contact .btn{margin-top:26px}
+footer .contact a{color:#0b3c5d;font-weight:600;min-height:44px;display:grid;place-items:center;text-underline-offset:5px}
+dialog{border:0;padding:0;background:none;max-width:94vw;max-height:94vh}dialog::backdrop{background:#000d}
+dialog img{max-width:94vw;max-height:84vh;width:auto;margin:auto}dialog p{color:#fff;text-align:center;font-size:18px;margin:14px auto 0;max-width:34em;padding:0 12px}dialog button{display:block;margin:12px auto 0;min-height:44px;padding:0 24px;font:600 16px Figtree,sans-serif;background:#fff;color:#111;border:0;border-radius:4px;cursor:pointer}
+/* tab change: the new world opens out from wherever you clicked */
+::view-transition-old(root){animation:none}::view-transition-new(root){animation:open .6s cubic-bezier(.3,.7,.2,1)}
+@keyframes open{from{clip-path:circle(0 at var(--x,50%) var(--y,0))}to{clip-path:circle(150% at var(--x,50%) var(--y,0))}}
+@media(prefers-reduced-motion:reduce){::view-transition-new(root){animation:none!important}}
+</style>
+<style>
+.chat{background:linear-gradient(#fff 4%,#fffffff0 22%,#ffffff8c 46%,#fff0 82%),#8dd5e1 url(img/shallows.jpg) 50% 100%/cover;padding:84px 0 70px;overflow:hidden}.chat[hidden]{display:none}
+.chat .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px 48px;align-items:center}
+.chat h2{color:#0b3c5d;font-size:clamp(60px,8.4vw,122px);line-height:.88}
+.say{margin:24px 0 0;min-height:128px;font-size:20px;font-weight:600;color:#0b3c5d;max-width:25em}
+.say.note{background:linear-gradient(90deg,#e2cfa4,#f7ecd0 7%,#fbf3de 50%,#f7ecd0 93%,#dfcb9e);padding:24px 30px;box-shadow:0 10px 22px #0b3c5d40;transform:rotate(-1.5deg);transform-origin:50% 0;animation:roll .5s cubic-bezier(.2,.9,.3,1)}@keyframes roll{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 -40px 0)}}
+.say a,.say button{font:700 20px Figtree,sans-serif;color:#0b3c5d;overflow-wrap:anywhere;text-underline-offset:5px}.say button{background:#0b3c5d;color:#fff;border:0;border-radius:4px;min-height:44px;padding:0 18px;margin:12px 0 0;cursor:pointer;font-size:16px;display:block}
+.bots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-items:center;align-items:start}
+.bot{all:unset;cursor:pointer;width:min(100%,190px);text-align:center;color:#0b3c5d;--t:-16deg;display:grid;justify-items:center;gap:16px}
+.bot img{width:min(62%,118px);height:auto;transform:rotate(var(--t));filter:drop-shadow(12px 16px 9px #0b4f6b66);transition:transform .6s cubic-bezier(.3,1.5,.5,1),filter .3s;animation:bob 5s ease-in-out infinite alternate}
+@keyframes bob{from{translate:0 -5px;rotate:-1.5deg}to{translate:0 7px;rotate:2deg}}
+.bot b{font:400 32px/1 Bebas,sans-serif;background:#fff;padding:8px 14px 5px;box-shadow:0 4px 10px #0b3c5d2e}
+.bot:nth-child(2){--t:12deg;margin-top:44px}.bot:nth-child(2) img{animation-duration:6.2s;animation-delay:-2s}.bot:nth-child(3){--t:-9deg;margin-top:8px}.bot:nth-child(3) img{animation-duration:5.6s;animation-delay:-3.5s}
+.bot:hover img,.bot[aria-expanded=true] img{transform:translateY(-14px) rotate(calc(var(--t)*-.6)) scale(1.07);filter:drop-shadow(16px 28px 14px #0b4f6b59)}
+.bot[aria-expanded=true] b{background:#0b3c5d;color:#fff}.bot:focus-visible b{outline:3px solid #0b3c5d;outline-offset:3px}
+@media(max-width:760px){.chat{padding-top:56px}.chat .in{grid-template-columns:1fr;gap:52px}.say{min-height:100px}.bot b{font-size:26px}}
+</style>
+<div class="chat" hidden><div class="in"><div><h2>Let's make waves.</h2><div class="say" aria-live="polite">I'm just a bottle away.</div></div><div class="bots"><button class="bot" data-k="email" aria-expanded="false"><img src="img/bottle.png" width="151" height="534" alt=""><b>Email</b></button><button class="bot" data-k="linkedin" aria-expanded="false"><img src="img/bottle.png" width="151" height="534" alt=""><b>LinkedIn</b></button><button class="bot" data-k="resume" aria-expanded="false"><img src="img/bottle.png" width="151" height="534" alt=""><b>Resume</b></button></div></div></div>
+<a class="next" hidden><div class="in"><span>Next</span><b></b></div></a>
+<footer><div class="in"><b>Anika Bagare</b><span>B.A. SMU Temerlin Advertising Institute | Business minor</span><div class="contact"></div></div></footer>
+<dialog aria-label="Larger image"><img alt=""><p></p><button>Close</button></dialog>
+
+<script>{
+// Contact details: fill these in and the links appear in the footer and on the About page. Blank ones stay hidden.
+const contact={email:'anika.bagare@gmail.com',linkedin:'https://www.linkedin.com/in/anika-bagare-94b592216/',resume:'#resume'};
+
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const names={'home':'Home','campus-living':'SMU RLSH','sales-club':'Sales Club','ad-club':'Ad Club','big-event':'The Big Event','porsche':'Porsche','about':'About','resume':'Resume'};
+const order=Object.keys(names),root=document.documentElement,next=$('.next');
+const links=[contact.email&&['mailto:'+contact.email,contact.email],contact.linkedin&&[contact.linkedin,'LinkedIn'],contact.resume&&[contact.resume,'Resume']].filter(Boolean);
+$$('.contact').forEach(c=>links.forEach(([h,t])=>{const a=document.createElement('a');a.href=h;a.textContent=t;if(!c.closest('footer'))a.className='btn';c.append(a)}));
+
+function show(id){
+  root.dataset.page=id;
+  $$('main>section').forEach(s=>s.classList.toggle('on',s.id==='p-'+id));
+  $$('nav a').forEach(a=>{const on=a.hash==='#'+id;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+    if(on){const n=a.parentNode;n.scrollLeft=a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2}});
+  $('.chat').hidden=!['about','resume'].includes(id);
+  const n=order[order.indexOf(id)+1];next.hidden=id==='home'||id==='about'||!n;
+  if(n){next.href='#'+n;next.dataset.w=n;$('b',next).textContent=names[n]}
+  scrollTo(0,0);
+}
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const want=()=>names[location.hash.slice(1)]?location.hash.slice(1):'home';
+let at=want();show(at);
+addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){root.style.setProperty('--x',e.clientX+'px');root.style.setProperty('--y',e.clientY+'px')}},true);
+addEventListener('hashchange',()=>{const id=want();if(id===at)return;at=id;
+  document.startViewTransition?document.startViewTransition(()=>show(id)):show(id)});
+
+$$('.zoom[data-note]').forEach(b=>{const n=document.createElement('span');n.className='note-on';n.textContent=b.dataset.note;b.append(n)});
+const d=$('dialog');
+$$('.zoom').forEach(b=>b.addEventListener('click',()=>{const i=$('img',b),o=$('img',d);o.src=i.src;o.alt=i.alt;$('p',d).textContent=b.dataset.note||'';d.showModal()}));
+d.addEventListener('click',e=>{if(e.target.tagName!=='IMG')d.close()});
+
+// Home: ripples follow the mouse across the pool
+const pool=$('.pool');let last=0;
+const ripple=(e,n)=>{if(calm)return;const b=pool.getBoundingClientRect();for(let i=0;i<n;i++){const s=document.createElement('i');s.className='rip';s.style.left=e.clientX-b.left+'px';s.style.top=e.clientY-b.top+'px';s.style.animationDelay=i*.18+'s';s.addEventListener('animationend',()=>s.remove());pool.prepend(s)}};
+pool.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&e.timeStamp-last>170){last=e.timeStamp;ripple(e,1)}});
+pool.addEventListener('click',e=>ripple(e,3));
+
+// Beach bag: the item you pick up changes the label on the bag
+const lab=$('.lab');
+const pick=b=>{if(b.classList.contains('on'))return;$$('.it').forEach(x=>x.classList.toggle('on',x===b));$('b',lab).textContent=b.dataset.t;$('p',lab).textContent=b.dataset.d;lab.classList.remove('go');void lab.offsetWidth;lab.classList.add('go')};
+$$('.it').forEach(b=>{b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')pick(b)});b.addEventListener('focus',()=>pick(b));b.addEventListener('click',()=>pick(b))});
+
+// Bottles: uses the contact details at the top of this script
+const say=$('.say'),el=(t,x)=>{const n=document.createElement(t);n.textContent=x;return n};
+$$('.bot').forEach(b=>b.addEventListener('click',()=>{
+  $$('.bot').forEach(x=>x.setAttribute('aria-expanded',x===b));
+  const k=b.dataset.k,v=contact[k];say.replaceChildren();say.classList.remove('note');void say.offsetWidth;say.classList.add('note');
+  if(!v){say.append({email:'My email address is coming soon.',linkedin:'My LinkedIn is coming soon.',resume:'My resume is coming soon.'}[k]);return}
+  const a=el('a',{email:v,linkedin:'Connect with me on LinkedIn',resume:'Open my resume'}[k]);a.href=(k==='email'?'mailto:':'')+v;say.append(a);
+  if(k==='email'){const c=el('button','Copy email');c.onclick=()=>navigator.clipboard.writeText(v).then(()=>c.textContent='Copied',()=>c.textContent='Select the address to copy it');say.append(c)}
+}));
+
+// Porsche: headlight glow follows the mouse
+const po=$('.po-hero');po.addEventListener('pointermove',e=>{const b=po.getBoundingClientRect();po.style.setProperty('--mx',e.clientX-b.left+'px');po.style.setProperty('--my',e.clientY-b.top+'px')});
+
+// Numbers count up the first time they scroll into view
+if(!calm){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
+  const t=e.target,full=t.textContent,m=full.match(/[\d,]+/)[0],n=+m.replace(/,/g,''),t0=performance.now();
+  const step=now=>{const p=Math.min(1,Math.max(0,(now-t0)/1100)),v=Math.round(n*(1-(1-p)**3));t.textContent=p<1?full.replace(m,v.toLocaleString('en-US')):full;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
+  $$('.bursts dd,.sc-num dd,.ac-num dd').forEach(x=>io.observe(x))}
+
+// About: tools float, bump each other and can be thrown
+const sea=$('.sea');
+if(!calm){
+  let W=0,H=0,D=152,R=[],run=false,drag=null,mouse=null;
+  const lay=()=>{W=sea.clientWidth;H=sea.clientHeight;if(!W)return;sea.classList.add('live');D=sea.children[0].offsetWidth;
+    const N=sea.children.length,fit=Math.max(2,Math.min(N,Math.floor(W/(D+8)))),rows=Math.ceil(N/fit),c=Math.ceil(N/rows);
+    R=[...sea.children].map((n,i)=>({n,x:(i%c+.5)*W/c-D/2,y:Math.min(H-D,(Math.floor(i/c)+.5)*H/rows-D/2+(i%2?1:-1)*(rows>2?4:34)),vx:Math.sin(i*2.3)*.4,vy:Math.cos(i*1.7)*.3,a:i*9}))};
+  const tick=()=>{if(!run)return;
+    for(const o of R){if(o!==drag){
+        if(mouse){const dx=o.x+D/2-mouse.x,dy=o.y+D/2-mouse.y,q=Math.hypot(dx,dy)||1;if(q<D*.8){o.vx+=dx/q*.35;o.vy+=dy/q*.35}}
+        o.vx=o.vx*.985+(Math.random()-.5)*.035;o.vy=o.vy*.985+(Math.random()-.5)*.035;o.x+=o.vx;o.y+=o.vy}
+      if(o.x<0){o.x=0;o.vx=Math.abs(o.vx)}if(o.x>W-D){o.x=W-D;o.vx=-Math.abs(o.vx)}if(o.y<0){o.y=0;o.vy=Math.abs(o.vy)}if(o.y>H-D){o.y=H-D;o.vy=-Math.abs(o.vy)}}
+    for(let i=0;i<R.length;i++)for(let j=i+1;j<R.length;j++){const a=R[i],b=R[j],dx=b.x-a.x,dy=b.y-a.y,q=Math.hypot(dx,dy)||1;if(q<D){const p=(D-q)/2,ux=dx/q,uy=dy/q;if(a!==drag){a.x-=ux*p;a.y-=uy*p;a.vx-=ux*.2;a.vy-=uy*.2}if(b!==drag){b.x+=ux*p;b.y+=uy*p;b.vx+=ux*.2;b.vy+=uy*.2}}}
+    for(const o of R)o.n.style.transform=`translate(${o.x}px,${o.y}px) rotate(${Math.sin(performance.now()/1400+o.a)*7}deg)`;
+    requestAnimationFrame(tick)};
+  const at2=e=>{const b=sea.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top}};
+  sea.addEventListener('pointerdown',e=>{const n=e.target.closest('li');if(!n)return;drag=R.find(o=>o.n===n);if(!drag)return;const p=at2(e);drag.ox=p.x-drag.x;drag.oy=p.y-drag.y;drag.vx=drag.vy=0;n.setPointerCapture(e.pointerId)});
+  sea.addEventListener('pointermove',e=>{const p=at2(e);if(drag){const x=p.x-drag.ox,y=p.y-drag.oy;drag.vx=Math.max(-14,Math.min(14,x-drag.x));drag.vy=Math.max(-14,Math.min(14,y-drag.y));drag.x=x;drag.y=y}else mouse=e.pointerType==='mouse'?p:null});
+  for(const t of['pointerup','pointercancel'])sea.addEventListener(t,()=>drag=null);
+  sea.addEventListener('pointerleave',()=>mouse=null);
+  const seaSize=new ResizeObserver(()=>{if(sea.clientWidth!==W)lay()});seaSize.observe(sea);
+  const seaView=new IntersectionObserver(([e])=>{const was=run;run=e.isIntersecting;if(run&&!was)requestAnimationFrame(tick)});seaView.observe(sea);
+}
+
+// The Big Event: 130 volunteers hand in hand around a globe that drifts, spins when dragged, and hops under the mouse
+$$('canvas.world').forEach(c=>{
+  const mini='mini' in c.dataset,N=mini?56:130,g=c.getContext('2d'),hop=new Float32Array(N);
+  let W=0,H=0,R=0,u=0,top=0,a=.2,v=0,drag=null,m=null,run=false,over=false;
+  // on Home the globe only turns while its panel is hovered or focused
+  if(mini&&!calm){const p=c.closest('a');p.addEventListener('pointerenter',e=>over=e.pointerType==='mouse');p.addEventListener('pointerleave',()=>over=false);p.addEventListener('focus',()=>over=p.matches(':focus-visible'));p.addEventListener('blur',()=>over=false)}
+  // lakes: angle, depth, width and wobble of each patch of blue
+  const lakes=Array.from({length:mini?9:17},(_,i,n=mini?9:17)=>({a:(i+.3*Math.sin(i*5))/n*6.283,d:.05+.018*Math.sin(i*3.1),w:(mini?.17:.085)*(1+.45*Math.sin(i*1.9)),h:(mini?.1:.036)*(1+.35*Math.cos(i*2.7)),s:i*1.3}));
+  const person=(k,h)=>{ // feet at 0,0 and up is negative y; hands reach half a step to each side
+    const x=u*.5+.6;g.beginPath();g.arc(0,-h*.87,h*.115,0,7);g.fill();
+    g.lineCap='round';g.lineWidth=h*.095;const up=k%9===4;
+    g.beginPath();g.moveTo(-x,-h*.5);g.quadraticCurveTo(-x*.4,-h*.56,0,-h*.66);g.quadraticCurveTo(x*.4,-h*.56,x,-h*.5);g.stroke();
+    if(up){g.beginPath();g.moveTo(0,-h*.66);g.lineTo(h*.2,-h*1.02);g.stroke()}
+    g.beginPath();
+    if(k%3===1){g.moveTo(-h*.09,-h*.72);g.lineTo(h*.09,-h*.72);g.lineTo(h*.2,-h*.24);g.lineTo(-h*.2,-h*.24);g.closePath();g.fill();g.beginPath();g.moveTo(-h*.07,-h*.26);g.lineTo(-h*.08,-h*.04);g.moveTo(h*.07,-h*.26);g.lineTo(h*.08,-h*.04)}
+    else{g.moveTo(-h*.11,-h*.72);g.lineTo(h*.11,-h*.72);g.lineTo(h*.1,-h*.34);g.lineTo(-h*.1,-h*.34);g.closePath();g.fill();g.beginPath();g.moveTo(-h*.05,-h*.36);g.lineTo(-h*.1,-h*.04);g.moveTo(h*.05,-h*.36);g.lineTo(h*.1,-h*.04)}
+    g.stroke()};
+  const draw=()=>{
+    g.clearRect(0,0,W,H);if(!mini){g.fillStyle='#b9dcf2';g.fillRect(0,0,W,H)}
+    const h=u*1.42,X=W/2,Y=top+R;g.save();g.translate(X,Y);
+    g.fillStyle='#2a7d40';g.beginPath();g.arc(0,0,R,0,7);g.fill();
+    g.fillStyle='#8fc6e8';
+    for(const l of lakes){const q=l.a+a;if(Math.cos(q)<.2)continue;g.beginPath();for(let i=0;i<=26;i++){const p=i/26*6.283,k=1+.22*Math.sin(p*3+l.s)+.12*Math.sin(p*5+l.s*2),t=q+Math.cos(p)*l.w*k,r=R*(1-(mini?.17:l.d+.012)-Math.sin(p)*l.h*k);g.lineTo(Math.sin(t)*r,-Math.cos(t)*r)}g.fill()}
+    for(let i=0;i<N;i++){const q=i/N*6.283+a;if(Math.cos(q)<0)continue;const px=Math.sin(q)*R,py=-Math.cos(q)*R;if(Math.abs(px)>X+u)continue;
+      const near=m?Math.max(0,1-Math.hypot(px+X-m.x,py+Y-h/2-m.y)/(u*3.2)):0;hop[i]+=(near-hop[i])*.16;
+      g.save();g.rotate(q);g.translate(0,-R-hop[i]*h*.42);g.fillStyle=g.strokeStyle=i%4===2?'#fff':'#17552a';person(i,h);g.restore()}
+    g.restore()};
+  const size=()=>{const w=c.clientWidth;if(!w)return;W=w;const dpr=Math.min(2,devicePixelRatio||1);
+    R=mini?Math.max(190,W*.74):Math.max(470,Math.min(1250,W*.66));u=6.2832*R/N;const h=u*1.42,x=Math.min(R,W/2),drop=R-Math.sqrt(R*R-x*x);top=h*1.55;
+    H=mini?c.clientHeight:Math.ceil(top+drop+R*.17);if(!mini){c.style.height=H+'px';c.parentNode.style.setProperty('--drop',Math.round(top+R*.125+18)+'px')}
+    c.width=W*dpr;c.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);draw()};
+  const step=()=>{if(!run)return;if(mini){v+=((over?.006:0)-v)*.07;a+=v}else if(!drag){v*=.965;a+=v+(calm?0:.0007)}draw();requestAnimationFrame(step)};
+  if(!mini){const at=e=>{const b=c.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top}};
+    c.addEventListener('pointerdown',e=>{drag=at(e);v=0;c.setPointerCapture(e.pointerId)});
+    c.addEventListener('pointermove',e=>{const p=at(e);if(drag){v=(p.x-drag.x)/R;a+=v;drag=p}m=p});
+    for(const x of['pointerup','pointercancel'])c.addEventListener(x,()=>drag=null);c.addEventListener('pointerleave',()=>m=null)}
+  const worldSize=new ResizeObserver(()=>{if(c.clientWidth!==W)size()});worldSize.observe(c);
+  const worldView=new IntersectionObserver(([e])=>{const was=run;run=e.isIntersecting;if(run&&!was)requestAnimationFrame(step)});worldView.observe(c);
+});
+}</script>
+</body>
+</html>
